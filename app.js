@@ -266,14 +266,17 @@
       vec2 cam = (uMouse - 0.5) * vec2(0.08 * (1.0 - portrait * 0.5), 0.03 * (1.0 - portrait * 0.5));
       float horizon = mix(-0.115, 0.065, portrait) - cam.y * 0.4;
 
-      vec3 skyTop = vec3(0.028, 0.043, 0.078);
-      vec3 skyMid = vec3(0.075, 0.105, 0.19);
-      vec3 skyLow = vec3(0.42, 0.19, 0.28);
-      vec3 skyGlow = vec3(0.92, 0.58, 0.36);
+      vec3 skyTop = vec3(0.035, 0.072, 0.135);
+      vec3 skyMid = vec3(0.095, 0.175, 0.275);
+      vec3 skyBand = vec3(0.270, 0.315, 0.375);
+      vec3 skyLow = vec3(0.640, 0.430, 0.310);
+      vec3 skyGlow = vec3(0.960, 0.710, 0.420);
 
       float skyT = clamp((p.y - horizon) * mix(1.55, 2.25, portrait), 0.0, 1.0);
-      vec3 col = mix(skyLow, mix(skyMid, skyTop, smoothstep(0.16, 0.86, skyT)), smoothstep(0.0, 0.52, skyT));
-      col += skyGlow * exp(-abs(p.y - horizon) * 11.0) * 0.36;
+      vec3 col = mix(skyLow, skyBand, smoothstep(0.0, 0.24, skyT));
+      col = mix(col, skyMid, smoothstep(0.18, 0.54, skyT));
+      col = mix(col, skyTop, smoothstep(0.46, 0.96, skyT));
+      col += skyGlow * exp(-abs(p.y - horizon) * 10.5) * 0.34;
 
       if (p.y > horizon + 0.12) {
         vec2 cell = floor(uv * vec2(120.0, 72.0));
@@ -294,8 +297,8 @@
       float rot = 0.24 + uTime * 0.075;
       float sunDist = length(p - sunPos);
 
-      col += vec3(0.92, 0.65, 0.36) * exp(-sunDist * (3.8 / sceneScale)) * 0.45;
-      col += vec3(0.76, 0.32, 0.45) * exp(-sunDist * (1.9 / sceneScale)) * 0.24;
+      col += vec3(0.960, 0.740, 0.440) * exp(-sunDist * (3.8 / sceneScale)) * 0.42;
+      col += vec3(0.820, 0.480, 0.300) * exp(-sunDist * (1.9 / sceneScale)) * 0.22;
 
       if (p.y >= horizon) {
         float innerSpokeAcc = 0.0;
@@ -339,15 +342,15 @@
 
         float horFade = smoothstep(horizon, horizon + 0.018, p.y);
         col += vec3(0.92, 0.73, 0.42) * innerSpokeAcc * 0.46 * horFade;
-        col += vec3(0.84, 0.62, 0.54) * hexPerimAcc * 0.34 * horFade;
-        col += vec3(0.45, 0.72, 0.86) * outerSpokeAcc * 0.36 * horFade;
-        col += vec3(0.98, 0.84, 0.56) * innerNodeAcc * 0.76 * horFade;
-        col += vec3(0.45, 0.72, 0.86) * outerNodeAcc * 0.68 * horFade;
+        col += vec3(0.880, 0.760, 0.620) * hexPerimAcc * 0.34 * horFade;
+        col += vec3(0.620, 0.800, 0.890) * outerSpokeAcc * 0.36 * horFade;
+        col += vec3(0.98, 0.86, 0.62) * innerNodeAcc * 0.76 * horFade;
+        col += vec3(0.620, 0.800, 0.890) * outerNodeAcc * 0.68 * horFade;
 
         float coreMask = smoothstep(sunR + 0.0028, sunR - 0.0028, sunDist);
         if (coreMask > 0.001) {
           float sy = clamp((p.y - (sunPos.y - sunR)) / (2.0 * sunR), 0.0, 1.0);
-          vec3 coreCol = mix(vec3(0.84, 0.34, 0.42), vec3(0.96, 0.8, 0.48), pow(sy, 0.82));
+          vec3 coreCol = mix(vec3(0.900, 0.520, 0.300), vec3(0.990, 0.890, 0.620), pow(sy, 0.82));
           float stripe = sin(sy * 28.0 - uTime * 0.3);
           float cut = sy < 0.52 ? smoothstep(-0.18, 0.22, stripe + sy * 1.25 - 0.32) : 1.0;
           col = mix(col, coreCol, coreMask * cut * 0.96);
@@ -371,15 +374,15 @@
 
       if (p.y >= horizon && p.y < hillFar) {
         float hg = clamp((hillFar - p.y) * (6.0 / sceneScale), 0.0, 1.0);
-        vec3 cFar = mix(vec3(0.09, 0.11, 0.2), vec3(0.045, 0.065, 0.12), hg);
+        vec3 cFar = mix(vec3(0.082, 0.120, 0.175), vec3(0.045, 0.066, 0.096), hg);
         float rim = exp(-abs(p.y - hillFar) * 165.0);
-        cFar += vec3(0.86, 0.48, 0.52) * rim * 0.52;
+        cFar += vec3(0.920, 0.640, 0.420) * rim * 0.48;
         col = cFar;
       }
       if (p.y >= horizon && p.y < hillNear) {
-        vec3 cNear = vec3(0.035, 0.052, 0.098);
+        vec3 cNear = vec3(0.038, 0.062, 0.092);
         float rim = exp(-abs(p.y - hillNear) * 190.0);
-        cNear += vec3(0.45, 0.72, 0.86) * rim * 0.42;
+        cNear += vec3(0.640, 0.780, 0.840) * rim * 0.36;
         col = cNear;
       }
 
@@ -393,20 +396,20 @@
                     + sin(z * 5.2 - uTime * 1.7 - gx * 0.3) * 0.3;
         float horRipples = smoothstep(0.15, 0.92, swell * 0.5 + 0.5);
 
-        vec3 oceanDeep = vec3(0.027, 0.043, 0.074);
-        vec3 ocean = mix(oceanDeep, vec3(0.085, 0.095, 0.175), exp(-dy * 5.5));
+        vec3 oceanDeep = vec3(0.025, 0.052, 0.082);
+        vec3 ocean = mix(oceanDeep, vec3(0.085, 0.145, 0.200), exp(-dy * 5.5));
 
         float spread = 0.11 + dy * 0.42;
         float sunColMask = exp(-pow((p.x - sunPos.x + swell * 0.012) / spread, 2.0));
-        vec3 reflTone = mix(vec3(0.84, 0.36, 0.44), vec3(0.94, 0.74, 0.44), exp(-dy * 6.5));
-        ocean += reflTone * sunColMask * (0.24 * exp(-dy * 3.2) + horRipples * 0.54 * exp(-dy * 2.4));
-        ocean += vec3(0.42, 0.7, 0.85) * horRipples * 0.075 * exp(-dy * 3.8);
+        vec3 reflTone = mix(vec3(0.850, 0.500, 0.310), vec3(0.980, 0.800, 0.500), exp(-dy * 6.5));
+        ocean += reflTone * sunColMask * (0.24 * exp(-dy * 3.2) + horRipples * 0.52 * exp(-dy * 2.4));
+        ocean += vec3(0.620, 0.800, 0.890) * horRipples * 0.07 * exp(-dy * 3.8);
 
         vec2 reflP = vec2(sp.x + swell * 0.006, horizon + (horizon - p.y) * 1.1);
         float pierRefl = simplePier(reflP, horizon, pierTip);
         ocean = mix(ocean, oceanDeep * 0.7, pierRefl * 0.52 * exp(-dy * 5.0));
 
-        col = mix(vec3(0.68, 0.38, 0.42), ocean, smoothstep(0.0, 0.016, dy));
+        col = mix(vec3(0.820, 0.560, 0.380), ocean, smoothstep(0.0, 0.016, dy));
       }
 
       float pier = simplePier(sp, horizon, pierTip);

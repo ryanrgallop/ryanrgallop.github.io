@@ -4,28 +4,28 @@
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --bg: #070b13;
-  --bg-alt: #0b111e;
-  --surface: #0f1626;
-  --surface-hi: #141d31;
+  --bg: #070d14;
+  --bg-alt: #0b131d;
+  --surface: #101a26;
+  --surface-hi: #152232;
   --ink: #f3efe6;
-  --muted: #98a3b8;
-  --faint: #616d84;
+  --muted: #9aa7b8;
+  --faint: #647387;
   --rule: rgba(243, 239, 230, 0.09);
   --rule-hi: rgba(243, 239, 230, 0.2);
 
-  --accent: #e5b567;
-  --accent-soft: rgba(229, 181, 103, 0.14);
-  --accent-2: #d4607c;
-  --accent-3: #6cb4d6;
+  --accent: #e5b265;
+  --accent-soft: rgba(229, 178, 101, 0.14);
+  --accent-2: #cf7f58;
+  --accent-3: #7fb0c7;
 
   --btn-bg: #f3efe6;
-  --btn-ink: #070b13;
-  --btn-hover: #e5b567;
+  --btn-ink: #070d14;
+  --btn-hover: #e5b265;
   --chip-bg: rgba(243, 239, 230, 0.045);
-  --topbar-bg: rgba(7, 11, 19, 0.84);
-  --ambient-a: rgba(229, 181, 103, 0.075);
-  --ambient-b: rgba(212, 96, 124, 0.07);
+  --topbar-bg: rgba(7, 13, 20, 0.84);
+  --ambient-a: rgba(229, 178, 101, 0.08);
+  --ambient-b: rgba(127, 176, 199, 0.075);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -140,8 +140,8 @@ button:focus-visible {
   overflow: hidden;
   border-bottom: 1px solid var(--rule);
   background:
-    radial-gradient(circle at 26% 52%, rgba(229, 181, 103, 0.22), transparent 38%),
-    linear-gradient(180deg, #070b13 0%, #131b30 44%, #6b3047 64%, #070b13 100%);
+    radial-gradient(circle at 26% 52%, rgba(229, 178, 101, 0.24), transparent 38%),
+    linear-gradient(180deg, #091222 0%, #182d46 42%, #a36e4f 64%, #070d14 100%);
 }
 #glHorizon {
   position: absolute;
@@ -157,9 +157,9 @@ button:focus-visible {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(7, 11, 19, 0.14) 0%,
-    rgba(7, 11, 19, 0) 50%,
-    rgba(7, 11, 19, 0.66) 82%,
+    rgba(7, 13, 20, 0.14) 0%,
+    rgba(7, 13, 20, 0) 50%,
+    rgba(7, 13, 20, 0.66) 82%,
     var(--bg) 100%
   );
 }
@@ -236,7 +236,7 @@ button:focus-visible {
   padding: 0.68rem 1.1rem;
   border-radius: 999px;
   border: 1px solid var(--rule-hi);
-  background: rgba(7, 11, 19, 0.55);
+  background: rgba(7, 13, 20, 0.55);
   backdrop-filter: blur(10px);
   color: var(--ink);
   font-size: 0.88rem;
@@ -277,8 +277,8 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(160deg, rgba(229, 181, 103, 0.14) 0%, transparent 48%, rgba(212, 96, 124, 0.2) 100%),
-    linear-gradient(180deg, transparent 58%, rgba(7, 11, 19, 0.78) 100%);
+    linear-gradient(160deg, rgba(229, 178, 101, 0.14) 0%, transparent 48%, rgba(207, 127, 88, 0.16) 100%),
+    linear-gradient(180deg, transparent 58%, rgba(7, 13, 20, 0.78) 100%);
   pointer-events: none;
   transition: opacity 300ms ease;
 }
@@ -322,10 +322,10 @@ button:focus-visible {
   .hero-scrim {
     background: linear-gradient(
       180deg,
-      rgba(7, 11, 19, 0.14) 0%,
-      rgba(7, 11, 19, 0) 34%,
-      rgba(7, 11, 19, 0.74) 52%,
-      rgba(7, 11, 19, 0.95) 75%,
+      rgba(7, 13, 20, 0.14) 0%,
+      rgba(7, 13, 20, 0) 34%,
+      rgba(7, 13, 20, 0.74) 52%,
+      rgba(7, 13, 20, 0.95) 75%,
       var(--bg) 100%
     );
   }

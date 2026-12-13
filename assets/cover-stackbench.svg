@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#090e1a"/>
-      <stop offset="100%" stop-color="#111a2e"/>
+      <stop offset="0%" stop-color="#080f18"/>
+      <stop offset="100%" stop-color="#111e2d"/>
     </linearGradient>
     <radialGradient id="g1" cx="80%" cy="20%" r="55%">
-      <stop offset="0%" stop-color="#e5b567" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#e5b567" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#e5b265" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e5b265" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="g2" cx="18%" cy="85%" r="52%">
-      <stop offset="0%" stop-color="#6cb4d6" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#6cb4d6" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#7fb0c7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7fb0c7" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="barGold" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#c98b44"/>
-      <stop offset="100%" stop-color="#e5b567"/>
+      <stop offset="100%" stop-color="#e5b265"/>
     </linearGradient>
     <linearGradient id="barIce" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#3b7fa8"/>
@@ -30,8 +30,8 @@
     <line x1="160" y1="0" x2="160" y2="500"/><line x1="320" y1="0" x2="320" y2="500"/>
     <line x1="480" y1="0" x2="480" y2="500"/><line x1="640" y1="0" x2="640" y2="500"/>
   </g>
-  <rect x="58" y="58" width="684" height="384" rx="14" fill="#070b14" fill-opacity="0.88" stroke="#e5b567" stroke-opacity="0.24"/>
-  <text x="92" y="108" fill="#e5b567" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="500">$ stackbench run --profile fast --sandbox docker</text>
+  <rect x="58" y="58" width="684" height="384" rx="14" fill="#070b14" fill-opacity="0.88" stroke="#e5b265" stroke-opacity="0.24"/>
+  <text x="92" y="108" fill="#e5b265" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="500">$ stackbench run --profile fast --sandbox docker</text>
   <text x="92" y="136" fill="#8b97ad" font-family="ui-monospace, Menlo, monospace" font-size="12.5">8 deterministic tracks · offline Docker (--network=none) · JSONL transcripts</text>
   <line x1="92" y1="156" x2="708" y2="156" stroke="#f3efe6" stroke-opacity="0.1"/>
   <g font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#d5dce8">
