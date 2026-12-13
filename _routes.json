@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/assets/*", "/data/*", "/styles.css", "/app.js", "/robots.txt", "/sitemap.xml"]
+  "exclude": ["/.well-known/*", "/assets/*", "/data/*", "/styles.css", "/app.js", "/robots.txt", "/sitemap.xml"]
 }
