@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#14182b"/>
+    </linearGradient>
+    <radialGradient id="tg1" cx="22%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#e5b567" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#e5b567" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tg2" cx="82%" cy="74%" r="52%">
+      <stop offset="0%" stop-color="#d4607c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#d4607c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#tbg)"/>
+  <rect width="800" height="500" fill="url(#tg1)"/>
+  <rect width="800" height="500" fill="url(#tg2)"/>
+
+  <rect x="70" y="128" width="214" height="244" rx="12" fill="#070b14" fill-opacity="0.92" stroke="#e5b567" stroke-opacity="0.5" stroke-width="1.2"/>
+  <text x="94" y="166" fill="#e5b567" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="500">STAGE 0 · METAL</text>
+  <text x="94" y="194" fill="#f3efe6" font-family="-apple-system, Inter, sans-serif" font-size="17.5" font-weight="500">Apple Silicon</text>
+  <text x="94" y="220" fill="#8b97ad" font-family="ui-monospace, Menlo, monospace" font-size="11.5">Zig · TFQ6 shards</text>
+  <rect x="94" y="246" width="164" height="9" rx="4.5" fill="#e5b567" fill-opacity="0.32"/>
+  <rect x="94" y="268" width="136" height="9" rx="4.5" fill="#e5b567" fill-opacity="0.52"/>
+  <rect x="94" y="290" width="152" height="9" rx="4.5" fill="#e5b567" fill-opacity="0.42"/>
+  <rect x="94" y="312" width="122" height="9" rx="4.5" fill="#e5b567" fill-opacity="0.28"/>
+
+  <line x1="284" y1="250" x2="362" y2="250" stroke="#94a0b6" stroke-opacity="0.42" stroke-width="1.6"/>
+  <rect x="362" y="206" width="112" height="88" rx="10" fill="#070b14" stroke="#6cb4d6" stroke-opacity="0.52" stroke-width="1.2"/>
+  <text x="418" y="244" text-anchor="middle" fill="#6cb4d6" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="500">ROCE</text>
+  <text x="418" y="266" text-anchor="middle" fill="#94a0b6" font-family="ui-monospace, Menlo, monospace" font-size="10.5">RELAY</text>
+
+  <g stroke="#d4607c" stroke-opacity="0.45" stroke-width="1.4" fill="none">
+    <path d="M474,250 C506,250 510,162 544,162"/>
+    <path d="M474,250 C506,250 510,221 544,221"/>
+    <path d="M474,250 C506,250 510,280 544,280"/>
+    <path d="M474,250 C506,250 510,339 544,339"/>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12.5">
+    <rect x="544" y="139" width="184" height="46" rx="8" fill="#070b14" stroke="#f3efe6" stroke-opacity="0.22"/>
+    <text x="564" y="167" fill="#f3efe6">CUDA RANK 0 · MoE</text>
+
+    <rect x="544" y="198" width="184" height="46" rx="8" fill="#070b14" stroke="#f3efe6" stroke-opacity="0.22"/>
+    <text x="564" y="226" fill="#f3efe6">CUDA RANK 1 · MoE</text>
+
+    <rect x="544" y="257" width="184" height="46" rx="8" fill="#070b14" stroke="#f3efe6" stroke-opacity="0.22"/>
+    <text x="564" y="285" fill="#f3efe6">CUDA RANK 2 · MoE</text>
+
+    <rect x="544" y="316" width="184" height="46" rx="8" fill="#070b14" stroke="#f3efe6" stroke-opacity="0.22"/>
+    <text x="564" y="344" fill="#f3efe6">CUDA RANK 3 · MoE</text>
+  </g>
+</svg>

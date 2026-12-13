@@ -1,0 +1,47 @@
+[
+  {
+    "featured": true,
+    "title": "stackbench",
+    "category": "ai",
+    "categoryLabel": "LOCAL AI · BENCHMARKING",
+    "image": "assets/cover-stackbench.svg",
+    "alt": "stackbench deterministic benchmark suite diagram",
+    "summary": "Reproducible throughput and deterministic quality benchmark suite for comparing local and cloud LLM serving stacks across eight tracks inside offline Docker sandboxes with zero LLM-as-judge scoring.",
+    "tags": ["Python", "Docker", "Playwright", "MIT"],
+    "linkLabel": "github.com/ryanrgallop/stackbench ↗",
+    "href": "https://github.com/ryanrgallop/stackbench"
+  },
+  {
+    "title": "TensorFold (ergo-pp2)",
+    "category": "ai",
+    "categoryLabel": "LOCAL AI · INFERENCE",
+    "image": "assets/cover-tensorfold.svg",
+    "alt": "TensorFold split-stage Metal and CUDA inference architecture diagram",
+    "summary": "Zig inference engine fork testing hybrid Apple Silicon Metal Stage 0 execution paired with 4-rank CUDA Stage 1 MoE serving over NCCL and RoCE.",
+    "tags": ["Zig", "Metal", "CUDA", "NCCL"],
+    "linkLabel": "GitHub ↗",
+    "href": "https://github.com/ryanrgallop/TensorFold"
+  },
+  {
+    "title": "North County Housing Analytics",
+    "category": "data",
+    "categoryLabel": "DATA SYSTEMS",
+    "image": "assets/market-dashboard.webp",
+    "alt": "North County San Diego market analytics interface",
+    "summary": "Local ingestion and valuation pipelines combining San Diego County MLS history, assessor parcel rolls, and county recorder filings behind published housing notes.",
+    "tags": ["Python", "SQL", "MLS Data"],
+    "linkLabel": "Market Notes ↗",
+    "href": "https://homes.ryangallop.com/notes/"
+  },
+  {
+    "title": "homes.ryangallop.com",
+    "category": "data",
+    "categoryLabel": "WEB · PUBLISHING",
+    "image": "assets/oceanside.webp",
+    "alt": "Oceanside Pier coastline featured on homes.ryangallop.com",
+    "summary": "Static real estate hub and research publishing pipeline deployed on Cloudflare Workers with automated copy checks, structured data, and local charts.",
+    "tags": ["Cloudflare", "TypeScript", "Static Build"],
+    "linkLabel": "Live site ↗",
+    "href": "https://homes.ryangallop.com/"
+  }
+]

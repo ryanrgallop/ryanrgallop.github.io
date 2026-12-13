@@ -1,126 +1,341 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head id="#top">
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="styles.css"/>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ryan R. Gallop | Software Engineer &amp; North County Real Estate</title>
+  <meta name="description" content="Software engineer in Oceanside building local AI systems, evaluation tools, and data pipelines, and licensed California real estate agent in North County San Diego with Real Broker (CA DRE #02403134)." />
+  <meta name="theme-color" content="#070b13" />
+  <link rel="canonical" href="https://reinventing.dev/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ryan R Gallop</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://reinventing.dev/" />
+  <meta property="og:title" content="Ryan R. Gallop | Software Engineer &amp; North County Real Estate" />
+  <meta property="og:description" content="Software engineer in Oceanside building local AI systems, evaluation tools, and data pipelines, and licensed California real estate agent with Real Broker (CA DRE #02403134)." />
+  <meta property="og:image" content="https://reinventing.dev/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ryan R. Gallop coastal twilight hero over Oceanside Pier" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ryan R. Gallop | Software Engineer &amp; North County Real Estate" />
+  <meta name="twitter:description" content="Software engineer in Oceanside building local AI systems, evaluation tools, and data pipelines, and licensed California real estate agent with Real Broker (CA DRE #02403134)." />
+  <meta name="twitter:image" content="https://reinventing.dev/assets/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://reinventing.dev/#website",
+        "url": "https://reinventing.dev/",
+        "name": "Ryan R. Gallop",
+        "description": "Personal site for Ryan R. Gallop covering local AI software engineering and North County San Diego real estate."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://reinventing.dev/#ryan",
+        "name": "Ryan R. Gallop",
+        "url": "https://reinventing.dev/",
+        "image": "https://reinventing.dev/assets/headshot.webp",
+        "email": "mailto:ryan.gallop@reinventing.dev",
+        "telephone": "+1-760-239-9009",
+        "jobTitle": "Software Engineer and California Real Estate Agent",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Oceanside",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Georgia Institute of Technology"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Southern Maine"
+          }
+        ],
+        "sameAs": [
+          "https://github.com/ryanrgallop",
+          "https://www.linkedin.com/in/rrgallop/",
+          "https://homes.ryangallop.com/"
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-    <div>
-        <nav class="navbar">
-            <a href="#top"><div><img class="top-logo" src="topbar-logo.png"></div></a>
-            <ul>
-                <a href="#about" class="anchor"><li>About</li></a>
-                <a href="#projects" class="anchor"><li>Projects</li></a>
-                <a href="#contact" class="anchor"><li>Contact</li></a>
-            </ul>
-        </nav>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#top">
+        <svg class="brand-mark" viewBox="55 45 150 150" aria-hidden="true">
+          <g stroke="#6cb4d6" stroke-width="2" opacity="0.55" fill="none">
+            <line x1="130" y1="73" x2="130" y2="53"/><line x1="170" y1="96" x2="191" y2="87"/>
+            <line x1="170" y1="144" x2="191" y2="153"/><line x1="130" y1="166" x2="130" y2="187"/>
+            <line x1="90" y1="144" x2="69" y2="153"/><line x1="90" y1="96" x2="69" y2="87"/>
+          </g>
+          <g stroke="#e5b567" stroke-width="2" opacity="0.45" fill="none">
+            <line x1="130" y1="78" x2="166" y2="99"/><line x1="166" y1="99" x2="166" y2="141"/>
+            <line x1="166" y1="141" x2="130" y2="162"/><line x1="130" y1="162" x2="94" y2="141"/>
+            <line x1="94" y1="141" x2="94" y2="99"/><line x1="94" y1="99" x2="130" y2="78"/>
+          </g>
+          <g stroke="#e5b567" stroke-width="2.6" opacity="0.95" fill="none">
+            <line x1="130" y1="113" x2="130" y2="82"/><line x1="134" y1="115" x2="162" y2="101"/>
+            <line x1="134" y1="125" x2="162" y2="139"/><line x1="130" y1="127" x2="130" y2="158"/>
+            <line x1="126" y1="125" x2="98" y2="139"/><line x1="126" y1="115" x2="98" y2="101"/>
+          </g>
+          <g fill="#6cb4d6" opacity="0.8">
+            <circle cx="130" cy="50" r="3.5"/><circle cx="194" cy="85" r="3.5"/>
+            <circle cx="194" cy="155" r="3.5"/><circle cx="130" cy="190" r="3.5"/>
+            <circle cx="66" cy="155" r="3.5"/><circle cx="66" cy="85" r="3.5"/>
+          </g>
+          <g fill="#e5b567">
+            <circle cx="130" cy="78" r="5"/><circle cx="166" cy="99" r="5"/>
+            <circle cx="166" cy="141" r="5"/><circle cx="130" cy="162" r="5"/>
+            <circle cx="94" cy="141" r="5"/><circle cx="94" cy="99" r="5"/>
+          </g>
+          <circle cx="130" cy="120" r="7.5" fill="#e5b567"/>
+        </svg>
+        <span>Ryan R. Gallop</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a class="nav-hide" href="#real-estate">Real estate</a>
+        <a class="nav-hide" href="#about">About</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- hero section -->
-    <section class="hero" name="hero">
-        <div class="hero-section">
-            <!-- <div class="hero-image"></div> -->
-            <div class="hero-text">        
-                <h1 class="hero-banner">Ryan R. Gallop</h1>
-                <p class="p-hero">Software Engineer</p>
-                <div class="buttonContainer">
-                    <a href="#contact" class="anchor"><div class="hero-button">Contact me</div></a>
+  <main>
+    <section class="hero" id="top">
+      <canvas id="glHorizon" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-                    <div class="socials">
-                        <p class="social-icon">
-                            <a href="https://www.github.com/rrgallop/">
-                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            </a>
-                        </p>
-                        <p class="social-icon">
-                            <a href="https://www.linkedin.com/in/rrgallop/">
-                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" width="24" height="24" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                            </a>
-                        </p>
-                        <p class="social-icon">
-                            <a href="https://www.twitter.com/r3inventing/">
-                                <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="#ffffff" width="24" height="24" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-                            </a>
-                        </p>
-                    </div>
-                </div>
+      <div class="wrap">
+        <div class="hero-layout">
+          <div>
+            <div class="hero-title-row">
+              <div class="portrait-inline">
+                <img src="assets/headshot.webp" alt="Ryan R. Gallop" width="1600" height="2000" />
+              </div>
+              <h1>Ryan R. Gallop</h1>
             </div>
+            <p class="hero-lead">
+              Software engineer in Oceanside building local AI systems, evaluation tools, and data pipelines. Also a licensed California real estate agent in North County San Diego with Real Broker (CA DRE #02403134).
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#work">Selected work ↓</a>
+              <a class="btn-ghost" href="https://github.com/ryanrgallop" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn-ghost" href="https://www.linkedin.com/in/rrgallop/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn-ghost" href="https://homes.ryangallop.com/" target="_blank" rel="noopener">homes.ryangallop.com ↗</a>
+            </div>
+          </div>
+
+          <div class="portrait-framed">
+            <div class="portrait-framed-inner">
+              <img src="assets/headshot.webp" alt="Ryan R. Gallop" width="1600" height="2000" />
+              <div class="portrait-framed-cap">
+                <span>OCEANSIDE, CA</span>
+                <span>33.19°N</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- about -->
-    <section class="page-content">
-        <section class="info-section" id="about">
-            <div class="headshot-container">
-                <img class="headshot" src="profesh-headshot.jpg" alt="Ryan Gallop">
+    <section class="band" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Selected work</h2>
+            <p>Engineering projects across local LLM serving, deterministic benchmarking, and empirical housing data systems.</p>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter work">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false">Local AI</button>
+            <button type="button" class="filter-pill" data-filter="data" aria-pressed="false">Data &amp; Web</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <article class="work-card work-card--featured">
+            <div class="work-media"><img src="assets/cover-stackbench.svg" alt="stackbench deterministic benchmark suite diagram" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta-row"><span>LOCAL AI · BENCHMARKING</span></div>
+              <h3 class="work-title">stackbench</h3>
+              <p class="work-summary">Reproducible throughput and deterministic quality benchmark suite for comparing local and cloud LLM serving stacks across eight tracks inside offline Docker sandboxes with zero LLM-as-judge scoring.</p>
+              <div class="work-foot">
+                <div class="tag-row"><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">Playwright</span><span class="tag">MIT</span></div>
+                <a class="work-link" href="https://github.com/ryanrgallop/stackbench" target="_blank" rel="noopener">github.com/ryanrgallop/stackbench ↗</a>
+              </div>
             </div>
-            <div class="info">
-                <h2>
-                    Hi, I'm Ryan.
-                </h2>
-                <p class="p-about">
-                    <p class="p-about">I'm a software engineer born in Lewiston, Maine, and living in San Diego, CA.</p>
-                    <p class="p-about">I earned my bachelor's in Computer Science from the University of Southern Maine, and am currently pursuing my Master's in Computer Science from Georgia Institute of Technology.</p>
-                    <p class="p-about">I've been writing software professionally since 2019. In my free time I enjoy exercising and making music. I have run marathons, and I have hiked the Appalachian Trail, Pacific Crest Trail, as well as the Camino de Santiago in Spain.</p>
-                    <p class="p-about">Thanks for your interest. I'd love to work with you!</p>
-                </p>
-                
-            
-        </section>
-
-        <!-- portfolio -->
-        <section class="projects-section" id="projects">
-            <h2>Projects</h2>
-
-            <p class="p-about">
-                I have many projects you can view at my <a class="projects" href="https://github.com/rrgallop/">GitHub page.</a>
-            </p>
-
-            <p class="p-about">
-                <button class="github-button"><a href="https://www.github.com/rrgallop/">Check out my GitHub</a></button>
-            </p>
-            
-        </section>
-        <!-- contact -->
-        <section class="contact-me" id="contact">
-            <div class="form-container">
-                <form class="contact-form" action="https://formspree.io/f/xoqyygnl" method="POST">
-
-                    <h2>Contact me</h2>
-                    <p class="p-about">
-                        Thanks for your interest! I'd love to hear from you.
-                    </p>
-                    <p class="p-about">
-                        Reach out to me with any inquiries. I'll get back to you right away!
-                    </p>
-                    <p class="p-about">
-                        Please feel free to send me an email via the form below.
-                    </p>
-                    <p class="p-about"><img class="logo-img" src="logo.png"></p>
-                    <input type="text" id="name" placeholder="Full name">
-                    <input type="email" id="email" placeholder="Your@email.com" name="_replyto">
-                    <input type="subject" id="subject" placeholder="Subject">
-                    <textarea id="message" name="message" placeholder="Type your message here..." cols="30" rows="10"></textarea>
-                    <input id="formSubmit" type="submit" class="submit" value="Send message!">
-                </form>
+          </article>
+          <article class="work-card">
+            <div class="work-media"><img src="assets/cover-tensorfold.svg" alt="TensorFold split-stage Metal and CUDA inference architecture diagram" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta-row"><span>LOCAL AI · INFERENCE</span></div>
+              <h3 class="work-title">TensorFold <span class="nowrap">(ergo-pp2)</span></h3>
+              <p class="work-summary">Zig inference engine fork testing hybrid Apple Silicon Metal Stage 0 execution paired with 4-rank CUDA Stage 1 MoE serving over NCCL and RoCE.</p>
+              <div class="work-foot">
+                <div class="tag-row"><span class="tag">Zig</span><span class="tag">Metal</span><span class="tag">CUDA</span><span class="tag">NCCL</span></div>
+                <a class="work-link" href="https://github.com/ryanrgallop/TensorFold" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
             </div>
-
-        </section>
-        <footer></footer>
+          </article>
+          <article class="work-card">
+            <div class="work-media"><img src="assets/market-dashboard.webp" alt="North County San Diego market analytics interface" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta-row"><span>DATA SYSTEMS</span></div>
+              <h3 class="work-title">North County Housing Analytics</h3>
+              <p class="work-summary">Local ingestion and valuation pipelines combining San Diego County MLS history, assessor parcel rolls, and county recorder filings behind published housing notes.</p>
+              <div class="work-foot">
+                <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">MLS Data</span></div>
+                <a class="work-link" href="https://homes.ryangallop.com/notes/" target="_blank" rel="noopener">Market Notes ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="work-card">
+            <div class="work-media"><img src="assets/oceanside.webp" alt="Oceanside Pier coastline featured on homes.ryangallop.com" loading="lazy" /></div>
+            <div class="work-body">
+              <div class="work-meta-row"><span>WEB · PUBLISHING</span></div>
+              <h3 class="work-title">homes.ryangallop.com</h3>
+              <p class="work-summary">Static real estate hub and research publishing pipeline deployed on Cloudflare Workers with automated copy checks, structured data, and local charts.</p>
+              <div class="work-foot">
+                <div class="tag-row"><span class="tag">Cloudflare</span><span class="tag">TypeScript</span><span class="tag">Static Build</span></div>
+                <a class="work-link" href="https://homes.ryangallop.com/" target="_blank" rel="noopener">Live site ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
-    <!-- footer -->
-    
 
-    <script src="app.js"></script>
-    
-    <!-- <script src="https://code.jquery.com/jquery-2.2.0.min.js" type="text/javascript"></script> -->
+    <section class="band band--alt" id="real-estate">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>North County real estate</h2>
+            <p>Representing buyers and sellers across Oceanside, Carlsbad, Vista, and San Marcos with Real Broker.</p>
+          </div>
+          <a class="btn-ghost" href="https://homes.ryangallop.com/notes/" target="_blank" rel="noopener">All Market Notes ↗</a>
+        </div>
+
+        <div class="re-plate">
+          <div class="re-plate-copy">
+            <div class="dre-line">RYAN R. GALLOP · CA DRE #02403134 · REAL BROKERAGE TECHNOLOGIES (CA DRE #02022092)</div>
+            <p>
+              All client resources, neighborhood guides, and published MLS housing research live at homes.ryangallop.com.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="https://homes.ryangallop.com/" target="_blank" rel="noopener">Visit homes.ryangallop.com ↗</a>
+              <a class="btn-ghost" href="tel:+17602399009">(760) 239-9009</a>
+            </div>
+          </div>
+          <div class="re-plate-photo">
+            <img src="assets/oceanside.webp" alt="Oceanside Pier walkway at sunset in North County San Diego" width="1500" height="1875" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="notes-grid" id="notesGrid">
+          <a class="note-card" href="https://homes.ryangallop.com/notes/999900-or-1-million-list-price-north-county/" target="_blank" rel="noopener">
+            <div class="note-card-top">
+              <span class="note-date">November 2026</span>
+              <h3>Would you list at $999,900 or $1,000,000?</h3>
+              <p>Homes listed just under a round number sold over asking more often than homes listed on one, with similar time to contract.</p>
+            </div>
+            <span class="note-read">Read Market Note ↗</span>
+          </a>
+          <a class="note-card" href="https://homes.ryangallop.com/notes/how-fast-north-county-homes-are-selling/" target="_blank" rel="noopener">
+            <div class="note-card-top">
+              <span class="note-date">October 2026</span>
+              <h3>How fast are North County homes selling right now?</h3>
+              <p>Homes that never cut their price sold in a median 11 days; homes that cut took 53 days.</p>
+            </div>
+            <span class="note-read">Read Market Note ↗</span>
+          </a>
+          <a class="note-card" href="https://homes.ryangallop.com/notes/north-county-cheapest-homes-selling-slowest/" target="_blank" rel="noopener">
+            <div class="note-card-top">
+              <span class="note-date">September 2026</span>
+              <h3>Why North County's cheapest homes are selling slowest</h3>
+              <p>Condos under $750,000 are taking longer to sell than $1.5 million houses as HOA dues outpace price growth.</p>
+            </div>
+            <span class="note-read">Read Market Note ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="about">
+      <div class="wrap">
+        <div class="about-contact">
+          <div class="bio-col">
+            <h2>About</h2>
+            <p>
+              I grew up in Lewiston, Maine, started writing code as a teenager, and have worked as a software engineer since 2018 across financial institutions and government contractors. I earned my B.S. in Computer Science from the University of Southern Maine and my M.S. in Computer Science from Georgia Tech in May 2026.
+            </p>
+            <p>
+              Outside software and real estate, I make music, run marathons, and hike long trails, including the Appalachian Trail, the Pacific Crest Trail, and the Camino de Santiago in Spain.
+            </p>
+            <ul class="bio-ledger">
+              <li><span>EDUCATION</span><strong>M.S. in Computer Science, Georgia Tech (May 2026)</strong></li>
+              <li><span>EXPERIENCE</span><strong>Software Engineer since 2018</strong></li>
+              <li><span>LICENSE</span><strong>CA DRE #02403134 · Real Broker</strong></li>
+              <li><span>LOCATION</span><strong>Oceanside, North County San Diego</strong></li>
+            </ul>
+          </div>
+
+          <div class="contact-panel" id="contact">
+            <h2>Contact</h2>
+            <p>Reach out directly or send a short note if you want to talk through an engineering project, local AI work, or North County real estate.</p>
+            <div class="direct-chips">
+              <a class="direct-chip" href="mailto:ryan.gallop@reinventing.dev">ryan.gallop@reinventing.dev</a>
+              <a class="direct-chip" href="tel:+17602399009">(760) 239-9009</a>
+            </div>
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/xoqyygnl" method="POST">
+              <input type="hidden" name="_subject" value="Message from reinventing.dev" />
+              <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="form-two">
+                <div>
+                  <label class="sr-only" for="contactName">Name</label>
+                  <input id="contactName" type="text" name="name" placeholder="Name" autocomplete="name" required />
+                </div>
+                <div>
+                  <label class="sr-only" for="contactEmail">Email</label>
+                  <input id="contactEmail" type="email" name="email" placeholder="Email" autocomplete="email" required />
+                </div>
+              </div>
+              <div>
+                <label class="sr-only" for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="What are you working on?" required></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Send message</button>
+                <span id="formStatus" class="form-status" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>© 2026 Ryan R. Gallop · Oceanside, CA</span>
+    <span>CA DRE #02403134 · Real Brokerage Technologies (CA DRE #02022092)</span>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

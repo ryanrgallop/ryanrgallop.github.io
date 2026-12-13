@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090e1a"/>
+      <stop offset="100%" stop-color="#111a2e"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="80%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#e5b567" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e5b567" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="18%" cy="85%" r="52%">
+      <stop offset="0%" stop-color="#6cb4d6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6cb4d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c98b44"/>
+      <stop offset="100%" stop-color="#e5b567"/>
+    </linearGradient>
+    <linearGradient id="barIce" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b7fa8"/>
+      <stop offset="100%" stop-color="#7bc4e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#g1)"/>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <g stroke="#f3efe6" stroke-opacity="0.045" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/><line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="160" y1="0" x2="160" y2="500"/><line x1="320" y1="0" x2="320" y2="500"/>
+    <line x1="480" y1="0" x2="480" y2="500"/><line x1="640" y1="0" x2="640" y2="500"/>
+  </g>
+  <rect x="58" y="58" width="684" height="384" rx="14" fill="#070b14" fill-opacity="0.88" stroke="#e5b567" stroke-opacity="0.24"/>
+  <text x="92" y="108" fill="#e5b567" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="500">$ stackbench run --profile fast --sandbox docker</text>
+  <text x="92" y="136" fill="#8b97ad" font-family="ui-monospace, Menlo, monospace" font-size="12.5">8 deterministic tracks · offline Docker (--network=none) · JSONL transcripts</text>
+  <line x1="92" y1="156" x2="708" y2="156" stroke="#f3efe6" stroke-opacity="0.1"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#d5dce8">
+    <text x="92" y="198">perf</text>
+    <rect x="236" y="186" width="440" height="12" rx="6" fill="#131c30"/>
+    <rect x="236" y="186" width="390" height="12" rx="6" fill="url(#barGold)"/>
+
+    <text x="92" y="242">reso_pipeline</text>
+    <rect x="236" y="230" width="440" height="12" rx="6" fill="#131c30"/>
+    <rect x="236" y="230" width="340" height="12" rx="6" fill="url(#barIce)"/>
+
+    <text x="92" y="286">agent</text>
+    <rect x="236" y="274" width="440" height="12" rx="6" fill="#131c30"/>
+    <rect x="236" y="274" width="372" height="12" rx="6" fill="url(#barGold)"/>
+
+    <text x="92" y="330">longctx</text>
+    <rect x="236" y="318" width="440" height="12" rx="6" fill="#131c30"/>
+    <rect x="236" y="318" width="412" height="12" rx="6" fill="url(#barIce)"/>
+
+    <text x="92" y="374">web_workflow</text>
+    <rect x="236" y="362" width="440" height="12" rx="6" fill="#131c30"/>
+    <rect x="236" y="362" width="318" height="12" rx="6" fill="url(#barGold)"/>
+  </g>
+  <text x="92" y="418" fill="#637089" font-family="ui-monospace, Menlo, monospace" font-size="11.5">v0.3.0 · deterministic code &amp; pytest graders · MIT</text>
+</svg>
