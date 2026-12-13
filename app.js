@@ -205,6 +205,7 @@
     uniform vec2 uMouse;
     uniform vec2 uCursor;
     uniform float uHover;
+    uniform float uScroll;
 
     float hash(vec2 p) {
       p = fract(p * vec2(127.1, 311.7));
@@ -266,7 +267,7 @@
       float sceneScale = mix(1.0, clamp(aspect * 1.18, 0.54, 0.88), portrait);
 
       vec2 cam = (uMouse - 0.5) * vec2(0.08 * (1.0 - portrait * 0.5), 0.03 * (1.0 - portrait * 0.5));
-      float horizon = mix(-0.115, 0.065, portrait) - cam.y * 0.4;
+      float horizon = mix(-0.115, 0.065, portrait) - cam.y * 0.4 - uScroll * 0.045;
 
       vec3 skyTop = vec3(0.035, 0.072, 0.135);
       vec3 skyMid = vec3(0.095, 0.175, 0.275);
@@ -281,14 +282,15 @@
       col += skyGlow * exp(-abs(p.y - horizon) * 10.5) * 0.34;
 
       float sunX = mix(-0.34 * min(aspect, 1.45), -0.22 * aspect, portrait);
-      vec2 sunPos = vec2(sunX - cam.x * 0.28, horizon + 0.088 * sceneScale);
+      vec2 sunPos = vec2(sunX - cam.x * 0.28, horizon + (0.088 - uScroll * 0.038) * sceneScale);
       float sunR = 0.145 * sceneScale;
 
       if (p.y > horizon + 0.12) {
-        vec2 cell = floor(uv * vec2(120.0, 72.0));
+        vec2 starUv = vec2(uv.x, uv.y + uScroll * 0.06);
+        vec2 cell = floor(starUv * vec2(120.0, 72.0));
         float r = hash(cell);
         if (r > 0.993) {
-          vec2 off = fract(uv * vec2(120.0, 72.0)) - 0.5;
+          vec2 off = fract(starUv * vec2(120.0, 72.0)) - 0.5;
           float st = smoothstep(0.22, 0.02, length(off));
           float tw = 0.68 + 0.32 * sin(uTime * 1.6 + r * 55.0);
           col += vec3(0.9, 0.92, 0.96) * st * tw * smoothstep(horizon + 0.12, 0.45, p.y) * 0.48;
@@ -307,10 +309,11 @@
 
         vec2 dCur = p - curP;
         float rCur = length(dCur);
-        float curLens = uHover * (0.036 * sceneScale) * exp(-pow(rCur / (0.22 * sceneScale), 2.0)) / (rCur + 0.12 * sceneScale);
+        float curLens = uHover * (0.020 * sceneScale) * exp(-pow(rCur / (0.25 * sceneScale), 2.0)) / (rCur + 0.14 * sceneScale);
         vec2 warpCur = dCur * curLens;
 
-        vec2 gp = p - warpSun - warpCur;
+        vec2 drift = vec2(uTime * 0.0045, uTime * 0.0018) * sceneScale;
+        vec2 gp = p - warpSun - warpCur - drift + vec2(0.0, uScroll * 0.11);
         float spacing = 0.088 * sceneScale;
         vec2 f = abs(fract(gp / spacing + 0.5) - 0.5) * spacing;
         float lw = 0.00115 * sceneScale;
@@ -320,11 +323,11 @@
         );
 
         float sunCatch = exp(-pow(rSun / (0.44 * sceneScale), 2.0));
-        float curCatch = uHover * exp(-pow(rCur / (0.28 * sceneScale), 2.0));
+        float curCatch = uHover * exp(-pow(rCur / (0.26 * sceneScale), 2.0));
         vec3 gridCol = mix(vec3(0.58, 0.76, 0.88), vec3(0.96, 0.78, 0.50), sunCatch * 0.72);
-        gridCol = mix(gridCol, vec3(0.76, 0.88, 0.96), curCatch * 0.55);
+        gridCol = mix(gridCol, vec3(0.76, 0.88, 0.96), curCatch * 0.38);
 
-        float alpha = (0.062 + sunCatch * 0.075 + curCatch * 0.12) * gridFadeY;
+        float alpha = (0.060 + sunCatch * 0.072 + curCatch * 0.045) * gridFadeY;
         float outsideCore = smoothstep(sunR * 0.88, sunR * 1.18, rSun);
         col += gridCol * gridLine * alpha * outsideCore;
       }
@@ -337,7 +340,7 @@
       col += vec3(0.960, 0.740, 0.440) * exp(-sunDist * (3.8 / sceneScale)) * 0.42;
       col += vec3(0.820, 0.480, 0.300) * exp(-sunDist * (1.9 / sceneScale)) * 0.22;
 
-      if (p.y >= horizon) {
+      if (p.y >= horizon && sunDist < rOuter + 0.11 * sceneScale) {
         float innerSpokeAcc = 0.0;
         float hexPerimAcc = 0.0;
         float outerSpokeAcc = 0.0;
@@ -396,31 +399,33 @@
 
       vec2 sp = vec2(p.x + cam.x * 0.4, p.y);
       float hillStartFar = mix(0.14 * min(aspect, 1.4), 0.08 * aspect, portrait);
-      float hillStartNear = mix(0.34 * min(aspect, 1.4), 0.22 * aspect, portrait);
-      float hillSpan = mix(0.68, 0.42 * aspect, portrait);
+      if (p.y >= horizon && p.y < horizon + 0.24 * sceneScale && sp.x > hillStartFar) {
+        float hillStartNear = mix(0.34 * min(aspect, 1.4), 0.22 * aspect, portrait);
+        float hillSpan = mix(0.68, 0.42 * aspect, portrait);
 
-      float mFar = smoothstep(hillStartFar, hillStartFar + hillSpan, sp.x);
-      float mNear = smoothstep(hillStartNear, hillStartNear + hillSpan * 0.82, sp.x);
+        float mFar = smoothstep(hillStartFar, hillStartFar + hillSpan, sp.x);
+        float hillFar = horizon
+          + 0.175 * sceneScale * mFar * (0.48 + 0.52 * fbm(vec2(sp.x * (1.7 / sceneScale) + 2.1, 1.4)))
+          + 0.03 * sceneScale * mFar * sin(sp.x * (4.5 / sceneScale));
 
-      float hillFar = horizon
-        + 0.175 * sceneScale * mFar * (0.48 + 0.52 * fbm(vec2(sp.x * (1.7 / sceneScale) + 2.1, 1.4)))
-        + 0.03 * sceneScale * mFar * sin(sp.x * (4.5 / sceneScale));
-
-      float hillNear = horizon
-        + 0.105 * sceneScale * mNear * (0.52 + 0.48 * fbm(vec2(sp.x * (2.4 / sceneScale) + 6.8, 4.2)));
-
-      if (p.y >= horizon && p.y < hillFar) {
-        float hg = clamp((hillFar - p.y) * (6.0 / sceneScale), 0.0, 1.0);
-        vec3 cFar = mix(vec3(0.082, 0.120, 0.175), vec3(0.045, 0.066, 0.096), hg);
-        float rim = exp(-abs(p.y - hillFar) * 165.0);
-        cFar += vec3(0.920, 0.640, 0.420) * rim * 0.48;
-        col = cFar;
-      }
-      if (p.y >= horizon && p.y < hillNear) {
-        vec3 cNear = vec3(0.038, 0.062, 0.092);
-        float rim = exp(-abs(p.y - hillNear) * 190.0);
-        cNear += vec3(0.640, 0.780, 0.840) * rim * 0.36;
-        col = cNear;
+        if (p.y < hillFar) {
+          float hg = clamp((hillFar - p.y) * (6.0 / sceneScale), 0.0, 1.0);
+          vec3 cFar = mix(vec3(0.082, 0.120, 0.175), vec3(0.045, 0.066, 0.096), hg);
+          float rim = exp(-abs(p.y - hillFar) * 165.0);
+          cFar += vec3(0.920, 0.640, 0.420) * rim * 0.48;
+          col = cFar;
+        }
+        if (sp.x > hillStartNear && p.y < horizon + 0.14 * sceneScale) {
+          float mNear = smoothstep(hillStartNear, hillStartNear + hillSpan * 0.82, sp.x);
+          float hillNear = horizon
+            + 0.105 * sceneScale * mNear * (0.52 + 0.48 * fbm(vec2(sp.x * (2.4 / sceneScale) + 6.8, 4.2)));
+          if (p.y < hillNear) {
+            vec3 cNear = vec3(0.038, 0.062, 0.092);
+            float rim = exp(-abs(p.y - hillNear) * 190.0);
+            cNear += vec3(0.640, 0.780, 0.840) * rim * 0.36;
+            col = cNear;
+          }
+        }
       }
 
       float pierTip = mix(0.03 * min(aspect, 1.35), 0.02 * aspect, portrait);
@@ -497,6 +502,7 @@
   const uMouse = gl.getUniformLocation(prog, "uMouse");
   const uCursor = gl.getUniformLocation(prog, "uCursor");
   const uHover = gl.getUniformLocation(prog, "uHover");
+  const uScroll = gl.getUniformLocation(prog, "uScroll");
 
   let visible = true;
   let mx = 0.5;
@@ -509,34 +515,46 @@
   let tcy = 0.45;
   let hover = 0.0;
   let thover = 0.0;
-  const heroEl = document.getElementById("top");
+  let scrollP = 0.0;
+  let tscroll = 0.0;
+  let heroWidth = Math.max(1, canvas.clientWidth);
+  let heroHeight = Math.max(1, canvas.clientHeight);
   const start = performance.now();
+
+  function syncScroll() {
+    tscroll = Math.max(0, Math.min(1, window.scrollY / heroHeight));
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5);
-    canvas.width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-    canvas.height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    heroWidth = Math.max(1, canvas.clientWidth);
+    heroHeight = Math.max(1, canvas.clientHeight);
+    canvas.width = Math.max(1, Math.floor(heroWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(heroHeight * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
+    syncScroll();
     if (reduceMotion) {
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, 1.5);
       gl.uniform2f(uMouse, 0.5, 0.48);
       gl.uniform2f(uCursor, 0.5, 0.45);
       gl.uniform1f(uHover, 0.0);
+      gl.uniform1f(uScroll, 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   }
   resize();
   window.addEventListener("resize", resize);
+  window.addEventListener("scroll", syncScroll, { passive: true });
 
   window.addEventListener("pointermove", (e) => {
     tx = e.clientX / Math.max(1, window.innerWidth);
     ty = e.clientY / Math.max(1, window.innerHeight);
-    if (heroEl && e.pointerType !== "touch") {
-      const rect = heroEl.getBoundingClientRect();
-      if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
-        tcx = (e.clientX - rect.left) / Math.max(1, rect.width);
-        tcy = (e.clientY - rect.top) / Math.max(1, rect.height);
+    if (e.pointerType !== "touch") {
+      const yInHero = e.clientY + window.scrollY;
+      if (yInHero >= 0 && yInHero <= heroHeight) {
+        tcx = e.clientX / heroWidth;
+        tcy = yInHero / heroHeight;
         thover = 1.0;
       } else {
         thover = 0.0;
@@ -557,15 +575,17 @@
     if (visible) {
       mx += (tx - mx) * 0.05;
       my += (ty - my) * 0.05;
-      cx += (tcx - cx) * 0.12;
-      cy += (tcy - cy) * 0.12;
-      hover += (thover - hover) * 0.08;
+      cx += (tcx - cx) * 0.08;
+      cy += (tcy - cy) * 0.08;
+      hover += (thover - hover) * 0.06;
+      scrollP += (tscroll - scrollP) * 0.22;
       const elapsed = reduceMotion ? 1.5 : (now - start) * 0.001;
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, elapsed);
       gl.uniform2f(uMouse, mx, my);
       gl.uniform2f(uCursor, cx, cy);
       gl.uniform1f(uHover, hover);
+      gl.uniform1f(uScroll, scrollP);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (!reduceMotion) requestAnimationFrame(frame);
