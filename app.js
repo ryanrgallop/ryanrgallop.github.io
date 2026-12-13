@@ -203,6 +203,8 @@
     uniform vec2 uRes;
     uniform float uTime;
     uniform vec2 uMouse;
+    uniform vec2 uCursor;
+    uniform float uHover;
 
     float hash(vec2 p) {
       p = fract(p * vec2(127.1, 311.7));
@@ -278,6 +280,10 @@
       col = mix(col, skyTop, smoothstep(0.46, 0.96, skyT));
       col += skyGlow * exp(-abs(p.y - horizon) * 10.5) * 0.34;
 
+      float sunX = mix(-0.34 * min(aspect, 1.45), -0.22 * aspect, portrait);
+      vec2 sunPos = vec2(sunX - cam.x * 0.28, horizon + 0.088 * sceneScale);
+      float sunR = 0.145 * sceneScale;
+
       if (p.y > horizon + 0.12) {
         vec2 cell = floor(uv * vec2(120.0, 72.0));
         float r = hash(cell);
@@ -289,9 +295,40 @@
         }
       }
 
-      float sunX = mix(-0.34 * min(aspect, 1.45), -0.22 * aspect, portrait);
-      vec2 sunPos = vec2(sunX - cam.x * 0.28, horizon + 0.088 * sceneScale);
-      float sunR = 0.145 * sceneScale;
+      if (p.y > horizon) {
+        float gridFadeY = smoothstep(horizon + 0.015, horizon + 0.20, p.y)
+                        * smoothstep(0.54, 0.16, p.y);
+        vec2 curP = (vec2(uCursor.x, 1.0 - uCursor.y) - 0.5) * vec2(aspect, 1.0);
+
+        vec2 dSun = p - sunPos;
+        float rSun = length(dSun);
+        float sunLens = (0.055 * sceneScale) * exp(-pow(rSun / (0.30 * sceneScale), 2.0)) / (rSun + 0.14 * sceneScale);
+        vec2 warpSun = dSun * sunLens;
+
+        vec2 dCur = p - curP;
+        float rCur = length(dCur);
+        float curLens = uHover * (0.036 * sceneScale) * exp(-pow(rCur / (0.22 * sceneScale), 2.0)) / (rCur + 0.12 * sceneScale);
+        vec2 warpCur = dCur * curLens;
+
+        vec2 gp = p - warpSun - warpCur;
+        float spacing = 0.088 * sceneScale;
+        vec2 f = abs(fract(gp / spacing + 0.5) - 0.5) * spacing;
+        float lw = 0.00115 * sceneScale;
+        float gridLine = max(
+          smoothstep(lw * 1.45, lw * 0.25, f.x),
+          smoothstep(lw * 1.45, lw * 0.25, f.y)
+        );
+
+        float sunCatch = exp(-pow(rSun / (0.44 * sceneScale), 2.0));
+        float curCatch = uHover * exp(-pow(rCur / (0.28 * sceneScale), 2.0));
+        vec3 gridCol = mix(vec3(0.58, 0.76, 0.88), vec3(0.96, 0.78, 0.50), sunCatch * 0.72);
+        gridCol = mix(gridCol, vec3(0.76, 0.88, 0.96), curCatch * 0.55);
+
+        float alpha = (0.062 + sunCatch * 0.075 + curCatch * 0.12) * gridFadeY;
+        float outsideCore = smoothstep(sunR * 0.88, sunR * 1.18, rSun);
+        col += gridCol * gridLine * alpha * outsideCore;
+      }
+
       float rInner = 0.344 * sceneScale;
       float rOuter = 0.569 * sceneScale;
       float rot = 0.24 + uTime * 0.075;
@@ -458,12 +495,21 @@
   const uRes = gl.getUniformLocation(prog, "uRes");
   const uTime = gl.getUniformLocation(prog, "uTime");
   const uMouse = gl.getUniformLocation(prog, "uMouse");
+  const uCursor = gl.getUniformLocation(prog, "uCursor");
+  const uHover = gl.getUniformLocation(prog, "uHover");
 
   let visible = true;
   let mx = 0.5;
   let my = 0.48;
   let tx = 0.5;
   let ty = 0.48;
+  let cx = 0.5;
+  let cy = 0.45;
+  let tcx = 0.5;
+  let tcy = 0.45;
+  let hover = 0.0;
+  let thover = 0.0;
+  const heroEl = document.getElementById("top");
   const start = performance.now();
 
   function resize() {
@@ -475,6 +521,8 @@
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, 1.5);
       gl.uniform2f(uMouse, 0.5, 0.48);
+      gl.uniform2f(uCursor, 0.5, 0.45);
+      gl.uniform1f(uHover, 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
   }
@@ -484,7 +532,21 @@
   window.addEventListener("pointermove", (e) => {
     tx = e.clientX / Math.max(1, window.innerWidth);
     ty = e.clientY / Math.max(1, window.innerHeight);
+    if (heroEl && e.pointerType !== "touch") {
+      const rect = heroEl.getBoundingClientRect();
+      if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        tcx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        tcy = (e.clientY - rect.top) / Math.max(1, rect.height);
+        thover = 1.0;
+      } else {
+        thover = 0.0;
+      }
+    }
   }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    thover = 0.0;
+  });
 
   const io = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
@@ -495,10 +557,15 @@
     if (visible) {
       mx += (tx - mx) * 0.05;
       my += (ty - my) * 0.05;
+      cx += (tcx - cx) * 0.12;
+      cy += (tcy - cy) * 0.12;
+      hover += (thover - hover) * 0.08;
       const elapsed = reduceMotion ? 1.5 : (now - start) * 0.001;
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, elapsed);
       gl.uniform2f(uMouse, mx, my);
+      gl.uniform2f(uCursor, cx, cy);
+      gl.uniform1f(uHover, hover);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     if (!reduceMotion) requestAnimationFrame(frame);
